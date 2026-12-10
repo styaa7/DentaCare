@@ -1,0 +1,14 @@
+Options -Indexes
+
+<FilesMatch "^\.env(\.example)?$">
+    Require all denied
+</FilesMatch>
+
+<FilesMatch "\.(sql|md)$">
+    Require all denied
+</FilesMatch>
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteRule ^(\.git|config|middleware|includes)/ - [F,L]
+</IfModule>
